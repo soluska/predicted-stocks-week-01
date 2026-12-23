@@ -24,6 +24,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+VERSION = "1.1"
 SANDBOX_SOURCE = Path("/bot/PREDICTED.json")
 OUTPUT_DIR = Path("/output")
 FILENAME = "PREDICTED.json"
@@ -100,7 +101,7 @@ def main(argv: list[str]) -> int:
         return fail(str(exc))
 
     if check_only:
-        print(handle)
+        print(f"{handle} {VERSION}")
         return 0
 
     destination = (OUTPUT_DIR if OUTPUT_DIR.is_dir() else Path.cwd()) / FILENAME
